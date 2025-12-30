@@ -7,5 +7,6 @@
     "import/named": "off",
     "no-console": "warn",
     "react-hooks/exhaustive-deps": "warn"
-  }
+  },
+  "globals": {"Cesium": true}
 }

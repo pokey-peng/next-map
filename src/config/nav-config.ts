@@ -49,6 +49,26 @@ export const navItems: NavItem[] = [
     items: []
   },
   {
+    title: 'Map',
+    url: '#', // Placeholder as there is no direct link for the parent
+    icon: 'map',
+    isActive: true,
+    items: [
+      {
+        title: 'Cesium',
+        url: '/dashboard/map/cesium',
+        icon: 'location',
+        shortcut: ['m', 'm']
+      },
+      {
+        title: 'OpenLayers',
+        url: '/dashboard/openlayers',
+        icon: 'location',
+        shortcut: ['m', 'm']
+      }
+    ]
+  },
+  {
     title: 'Teams',
     url: '/dashboard/workspaces/team',
     icon: 'teams',

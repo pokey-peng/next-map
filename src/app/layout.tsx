@@ -44,6 +44,33 @@ export default async function RootLayout({
                   document.querySelector('meta[name="theme-color"]').setAttribute('content', '${META_THEME_COLORS.dark}')
                 }
               } catch (_) {}
+              const injectCesiumScript = () => {
+                if (typeof window !== 'undefined' && !window.CESIUM_BASE_URL) {
+                  window.CESIUM_BASE_URL = '${process.env.CESIUM_BASE_URL}'; // 可选：显式指定资源路径
+
+                  const script = document.createElement('script');
+                  script.src = '${process.env.CESIUM_BASE_URL}/Cesium.js';
+                  script.async = true;
+                  script.defer = true;
+                  script.onload = () => {
+                    console.log('Cesium loaded from CDN');
+                  };
+                  script.onerror = () => {
+                    console.error('Failed to load Cesium from CDN');
+                  };
+                  document.head.appendChild(script);
+                }
+              };
+              const injectCesiumStyle = () => {
+                if (typeof window !== 'undefined' && !document.querySelector('link[href*="Cesium/Widgets/widgets.css"]')) {
+                  const link = document.createElement('link');
+                  link.rel = 'stylesheet';
+                  link.href = '${process.env.CESIUM_BASE_URL}/Widgets/widgets.css';
+                  document.head.appendChild(link);
+                }
+              }
+              injectCesiumScript();
+              injectCesiumStyle();
             `
           }}
         />

@@ -31,7 +31,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "types": ["cesium"] // 可选，但推荐
   },
   "include": [
     "next-env.d.ts",
