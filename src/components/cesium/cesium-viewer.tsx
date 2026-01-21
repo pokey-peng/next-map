@@ -4,9 +4,11 @@ import { useEffect, useRef } from 'react';
 import type * as Cesium from 'cesium';
 
 const CesiumViewer = ({
-  onInit
+  onInit,
+  className
 }: {
   onInit?: (viewer: Cesium.Viewer) => void;
+  className?: string;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -111,7 +113,7 @@ const CesiumViewer = ({
     }
   }, []);
 
-  return <div ref={containerRef} className='h-full w-full' />;
+  return <div ref={containerRef} className={`min-h-96 w-full ${className}`} />;
 };
 
 export default CesiumViewer;

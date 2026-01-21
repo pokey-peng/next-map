@@ -19,7 +19,7 @@ export default function CesiumMapPage() {
   }
   return (
     <PageContainer>
-      <CesiumViewer onInit={onInit} />
+      <CesiumViewer onInit={onInit} className='h-[800px]' />
     </PageContainer>
   );
 }
